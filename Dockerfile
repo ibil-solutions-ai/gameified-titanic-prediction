@@ -29,10 +29,7 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Copy public assets (if any exist)
-COPY --from=builder /app/public ./public
-
-RUN mkdir -p .next && chown nextjs:nodejs .next
+RUN mkdir -p public .next && chown nextjs:nodejs .next
 
 USER nextjs
 
